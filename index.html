@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pilot Pal: GA Maintenance Tracker</title>
+  <link rel="stylesheet" href="styles.css?v=20260310-2">
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <div class="brand">PilotPal</div>
+          <div class="aircraft-menu-wrap">
+            <button type="button" id="aircraft-menu-button" class="topbar-link aircraft-menu-button" aria-expanded="false" aria-haspopup="menu" aria-controls="aircraft-menu">
+              Aircraft:
+            </button>
+            <div id="aircraft-menu" class="aircraft-menu hidden" role="menu">
+              <div id="aircraft-menu-items"></div>
+            </div>
+          </div>
+          <button type="button" id="reports-menu-button" class="topbar-link reports-link">Reports</button>
+        </div>
+        <button type="button" id="hamburger-menu-button" class="topbar-link hamburger-button" aria-label="Open menu">
+          ☰
+        </button>
+      </div>
+    </header>
+
+    <section id="aircraft-overview-group" class="panel grouped-panel">
+      <section id="active-aircraft-panel" class="group-block">
+        <h2 id="active-aircraft-title">No Aircraft Selected</h2>
+        <p id="active-aircraft-subtitle">Create or select an aircraft to view and enter records.</p>
+        <div class="form-actions">
+          <button type="button" id="add-first-aircraft-btn" class="inline-link-action hidden">Add your first aircraft</button>
+        </div>
+      </section>
+
+      <section id="aircraft-snapshot-panel" class="group-block">
+        <p id="aircraft-summary-empty">Select an aircraft in the context selector to view aircraft-specific status.</p>
+        <div id="aircraft-summary-content" class="hidden">
+          <div class="stats">
+            <article class="stat">
+              <span class="label">Current Hobbs</span>
+              <span class="value" id="snap-current-hobbs">-</span>
+            </article>
+            <article class="stat">
+              <span class="label">Current Tach</span>
+              <span class="value" id="snap-current-tach">-</span>
+            </article>
+            <article class="stat">
+              <span class="label">Last VOR Date</span>
+              <span class="value" id="snap-last-vor">-</span>
+            </article>
+            <article class="stat">
+              <span class="label">Last Annual</span>
+              <span class="value" id="snap-last-annual">-</span>
+            </article>
+            <article class="stat">
+              <span class="label">ELT Check</span>
+              <span class="value" id="snap-elt-check">-</span>
+            </article>
+          </div>
+
+          <form id="aircraft-profile-form">
+            <div class="grid">
+              <label>
+                Last Annual
+                <input type="date" id="profile-last-annual" class="date-input">
+              </label>
+              <label>
+                ELT Check
+                <input type="date" id="profile-elt-check" class="date-input">
+              </label>
+              <label>
+                Last Transponder
+                <input type="date" id="profile-last-transponder" class="date-input">
+              </label>
+              <label>
+                Last Pitot/Static
+                <input type="date" id="profile-last-pitot-static" class="date-input">
+              </label>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="primary-action">Save Aircraft Details</button>
+              <button type="button" id="delete-aircraft-btn" class="danger-action hidden">Delete aircraft</button>
+            </div>
+          </form>
+          <p id="aircraft-profile-error" class="error" aria-live="polite"></p>
+        </div>
+      </section>
+    </section>
+
+    <section id="new-aircraft-panel" class="panel hidden">
+      <h2>New Aircraft</h2>
+      <form id="new-aircraft-form">
+        <div class="grid">
+          <label>
+            Manufacturer
+            <input type="text" id="new-aircraft-manufacturer" placeholder="Cessna" required>
+          </label>
+          <label>
+            Model
+            <input type="text" id="new-aircraft-model" placeholder="172S" required>
+          </label>
+          <label>
+            Registration
+            <input type="text" id="new-aircraft-registration" placeholder="N12345" required>
+          </label>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="primary-action">Save Aircraft</button>
+          <button type="button" id="cancel-new-aircraft-btn" class="secondary-action">Cancel</button>
+        </div>
+      </form>
+      <p id="new-aircraft-error" class="error" aria-live="polite"></p>
+    </section>
+
+    <section id="flights-group" class="panel grouped-panel">
+      <section id="hours-summary-panel" class="group-block">
+        <div class="section-head">
+          <h2>Hours Summary</h2>
+          <label class="inline-control">
+            Time Period
+            <select id="flight-period-filter">
+              <option value="7d">Last 7 days</option>
+              <option value="30d" selected>Last 30 days</option>
+              <option value="90d">Last 90 days</option>
+              <option value="365d">Last 365 days</option>
+              <option value="ytd">Year to date</option>
+              <option value="all">All time</option>
+            </select>
+          </label>
+        </div>
+        <h3 class="summary-subhead">All-Time Totals</h3>
+        <div class="stats">
+          <article class="stat">
+            <span class="label">Total Flights</span>
+            <span class="value" id="total-flights-all">0</span>
+          </article>
+          <article class="stat">
+            <span class="label">Total Hours</span>
+            <span class="value" id="total-hours-all">0.0</span>
+          </article>
+          <article class="stat">
+            <span class="label">Fuel Added (gal)</span>
+            <span class="value" id="fuel-total-all">0.0</span>
+          </article>
+          <article class="stat">
+            <span class="label">Oil Added (qt)</span>
+            <span class="value" id="oil-total-all">0.0</span>
+          </article>
+        </div>
+        <h3 class="summary-subhead">Selected Period: <span id="selected-period-label">Last 30 days</span></h3>
+        <div class="stats">
+          <article class="stat">
+            <span class="label">Total Flights</span>
+            <span class="value" id="total-flights">0</span>
+          </article>
+          <article class="stat">
+            <span class="label">Total Hours</span>
+            <span class="value" id="total-hours">0.0</span>
+          </article>
+          <article class="stat">
+            <span class="label">Period Hours</span>
+            <span class="value" id="hours-30-days">0.0</span>
+          </article>
+          <article class="stat">
+            <span class="label">Fuel Added (gal)</span>
+            <span class="value" id="fuel-total">0.0</span>
+          </article>
+          <article class="stat">
+            <span class="label">Oil Added (qt)</span>
+            <span class="value" id="oil-total">0.0</span>
+          </article>
+        </div>
+      </section>
+
+      <section id="add-flight-panel" class="group-block">
+        <h2>Add Flight</h2>
+        <form id="flight-form">
+          <div class="grid">
+            <label>
+              Flight Date
+              <input type="date" id="flight-date" class="date-input" required>
+            </label>
+            <label>
+              Departure
+              <input type="text" id="departure" list="airport-list" placeholder="KSDL">
+            </label>
+            <label>
+              Arrival
+              <input type="text" id="arrival" list="airport-list" placeholder="KFFZ">
+            </label>
+            <label>
+              Hobbs Start
+              <input type="number" id="hobbs-start" class="time-input" step="0.1" min="0">
+            </label>
+            <label>
+              Hobbs End
+              <input type="number" id="hobbs-end" class="time-input" step="0.1" min="0">
+            </label>
+            <label>
+              Tach Start
+              <input type="number" id="tach-start" class="time-input" step="0.1" min="0">
+            </label>
+            <label>
+              Tach End
+              <input type="number" id="tach-end" class="time-input" step="0.1" min="0">
+            </label>
+            <label>
+              Fuel Added (gal)
+              <input type="number" id="fuel-added" step="0.1" min="0">
+            </label>
+            <label>
+              Oil Added (qt)
+              <input type="number" id="oil-added" step="0.1" min="0">
+            </label>
+          </div>
+          <datalist id="airport-list"></datalist>
+          <label>
+            Notes
+            <textarea id="notes" rows="2" placeholder="Weather, squawks, remarks..."></textarea>
+          </label>
+          <div class="form-actions">
+            <button type="submit" id="save-btn" class="submit-btn primary-action">Save Flight</button>
+            <button type="button" id="cancel-edit-btn" class="secondary-action hidden">Cancel Edit</button>
+          </div>
+        </form>
+        <p id="form-error" class="error" aria-live="polite"></p>
+      </section>
+
+      <section id="flight-entries-panel" class="group-block">
+        <div class="section-head">
+          <h2>Flight Entries</h2>
+          <div class="actions">
+            <button type="button" id="export-json" class="primary-action">Export JSON</button>
+            <button type="button" id="open-import-btn" class="import-btn">Import</button>
+            <button type="button" id="clear-data-btn" class="secondary-action hidden">Debug: Clear All Data</button>
+          </div>
+        </div>
+        <p id="import-feedback" class="import-feedback" aria-live="polite"></p>
+        <p class="table-context">Showing flights for: <span id="flight-table-period-label">Last 30 days</span></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Route</th>
+                <th>Hobbs</th>
+                <th>Tach</th>
+                <th>Hobbs Hrs</th>
+                <th>Tach Hrs</th>
+                <th>Fuel</th>
+                <th>Oil</th>
+                <th>Notes</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="flight-table"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <section class="panel">
+      <h2>VOR Checks</h2>
+      <form id="vor-form">
+        <div class="grid">
+          <label>
+            Check Date
+            <input type="date" id="vor-date" class="date-input" required>
+          </label>
+          <label>
+            Method
+            <select id="vor-method">
+              <option value="VOT">VOT</option>
+              <option value="Ground Checkpoint">Ground Checkpoint</option>
+              <option value="Airborne Checkpoint">Airborne Checkpoint</option>
+              <option value="Dual VOR">Dual VOR</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+          <label>
+            Reference
+            <input type="text" id="vor-reference" placeholder="KSDL VOT 108.2">
+          </label>
+          <label>
+            OBS (deg)
+            <input type="number" id="vor-obs" step="1" min="0" max="359">
+          </label>
+          <label>
+            Indication (deg)
+            <input type="number" id="vor-indication" step="1" min="0" max="359">
+          </label>
+          <label>
+            Error (deg)
+            <input type="number" id="vor-error" step="0.1" min="0" placeholder="Auto if OBS+Indication">
+          </label>
+        </div>
+        <label>
+          Notes
+          <textarea id="vor-notes" rows="2" placeholder="Recorded under FAR 91.171"></textarea>
+        </label>
+        <div class="form-actions">
+          <button type="submit" id="save-vor-btn" class="submit-btn primary-action">Save VOR Check</button>
+          <button type="button" id="cancel-vor-edit-btn" class="secondary-action hidden">Cancel Edit</button>
+        </div>
+      </form>
+      <p id="vor-form-error" class="error" aria-live="polite"></p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Method</th>
+              <th>Reference</th>
+              <th>OBS</th>
+              <th>Indication</th>
+              <th>Error</th>
+              <th>Notes</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="vor-table"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="import-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="import-modal-title">
+    <div class="modal-shell">
+      <div class="modal-header">
+        <h2 id="import-modal-title">Import Flights</h2>
+        <button type="button" id="close-import-modal-btn" class="icon-btn" aria-label="Close import modal">×</button>
+      </div>
+
+      <div id="import-upload-view">
+        <p class="modal-subtitle">Upload CSV or JSON. Format is auto-detected.</p>
+        <div id="import-drop-zone" class="drop-zone" tabindex="0" role="button" aria-label="Drop file or browse to import">
+          <div class="drop-zone-row">
+            <div class="drop-zone-cta">
+              <p class="drop-zone-title">Drop file here</p>
+              <p class="drop-zone-or">or</p>
+              <button type="button" id="browse-import-btn" class="secondary-action">Browse files</button>
+            </div>
+            <div id="import-staging" class="import-staging hidden" aria-live="polite"></div>
+          </div>
+          <input type="file" id="import-file" class="hidden" accept=".json,.csv,text/csv,application/json" multiple>
+        </div>
+        <p class="modal-meta" id="import-parse-summary"></p>
+
+        <div id="import-preview-view" class="hidden">
+          <div class="import-controls-row">
+            <div class="import-control-row">
+              <span class="import-control-label">Duplicate entries:</span>
+              <div class="segmented-control" id="import-duplicate-policy-group" role="group" aria-label="Duplicate handling">
+                <button type="button" class="segmented-option active" data-duplicate-policy="replace">Replace</button>
+                <button type="button" class="segmented-option" data-duplicate-policy="discard">Discard</button>
+                <button type="button" class="segmented-option" data-duplicate-policy="ask">Ask</button>
+              </div>
+            </div>
+            <div class="import-control-row">
+              <span class="import-control-label">New aircraft:</span>
+              <div class="segmented-control" id="import-aircraft-policy-group" role="group" aria-label="Additional aircraft handling">
+                <button type="button" class="segmented-option active" data-aircraft-policy="add">Create</button>
+                <button type="button" class="segmented-option" data-aircraft-policy="discard">Discard</button>
+                <button type="button" class="segmented-option" data-aircraft-policy="ask">Ask</button>
+              </div>
+            </div>
+          </div>
+          <p class="modal-meta">Preview</p>
+          <div class="table-wrap import-preview-wrap">
+            <table>
+              <thead id="import-preview-head"></thead>
+              <tbody id="import-preview-body"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" id="confirm-import-btn" class="primary-action" disabled>Import</button>
+          <button type="button" id="cancel-import-review-btn" class="secondary-action">Cancel</button>
+        </div>
+      </div>
+
+      <p id="import-error" class="error" aria-live="polite"></p>
+    </div>
+  </div>
+  <script type="module" src="js/main.mjs"></script>
+</body>
+</html>

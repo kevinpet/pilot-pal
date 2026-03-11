@@ -1,0 +1,10 @@
+ForeFlight Logbook Import,This row is required for importing into ForeFlight. Do not delete or modify.
+,
+Aircraft Table
+AircraftID,TypeCode,Year,Make,Model,GearType,EngineType,equipType (FAA),aircraftClass (FAA),complexAircraft (FAA),taa (FAA),highPerformance (FAA),pressurized (FAA)
+N555ZZ,C182,2001,Cessna,182T,fixed_tricycle,Piston,aircraft,airplane_single_engine_land,,,TRUE,
+,
+Flights Table
+Date,AircraftID,From,To,Route,TotalTime,HobbsStart,HobbsEnd,TachStart,TachEnd,PilotComments
+2026-03-01,N555ZZ,KSDL,KFFZ,DIRECT,1.0,1234.0,1235.0,2345.0,2345.8,Imported sample flight one
+2026-03-02,N555ZZ,KFFZ,KSDL,DIRECT,1.2,,,,,Imported sample flight two
