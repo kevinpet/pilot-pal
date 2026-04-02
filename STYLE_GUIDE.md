@@ -38,7 +38,8 @@ Use only CSS variables from `:root` in `styles.css`.
 - Prefer short labels with aviation abbreviations where standard (Hobbs, Tach, VOR, ELT).
 
 ## Spacing and Shape
-- Border radius baseline: `8px` for controls, `10-12px` for cards/menus.
+- Corner treatment: default to square edges for panels, controls, menus, tables, and modals.
+- Exception: circular affordances are allowed where the shape communicates meaning clearly (for example the small remove `x` badge on staged import files).
 - Use compact spacing for dense operational entry (`0.5-0.75rem` control padding/gaps).
 
 ## Interaction

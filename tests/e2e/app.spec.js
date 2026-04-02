@@ -56,6 +56,14 @@ test("flight flow supports optional numbers, defaults, airport autocomplete, and
     fromEmptyState: true,
   });
 
+  await expect(page.locator("#add-flight-panel")).toBeHidden();
+  await openAddFlightPanel(page);
+  await expect(page.locator("#add-flight-panel")).toBeVisible();
+  await page.locator("#toggle-flight-form-btn").click();
+  await expect(page.locator("#add-flight-panel")).toBeHidden();
+  await openAddFlightPanel(page);
+  await expect(page.locator("#add-flight-panel")).toBeVisible();
+
   await page.locator("#flight-date").fill("2026-03-10");
   await page.locator("#departure").fill("KSDL");
   await page.locator("#arrival").fill("KFFZ");
@@ -129,6 +137,7 @@ test("records are scoped by selected aircraft", async ({ page }) => {
     registration: "N208CD",
   });
 
+  await openAddFlightPanel(page);
   await page.locator("#flight-date").fill("2026-03-08");
   await page.locator("#departure").fill("KPHX");
   await page.locator("#arrival").fill("KFFZ");
@@ -140,6 +149,7 @@ test("records are scoped by selected aircraft", async ({ page }) => {
   await expect(page.locator("#total-flights")).toHaveText("0");
   await expect(page.locator("#flight-table tr")).toHaveCount(0);
 
+  await openAddFlightPanel(page);
   await page.locator("#flight-date").fill("2026-03-09");
   await page.locator("#departure").fill("KSDL");
   await page.locator("#arrival").fill("KFFZ");
@@ -165,6 +175,7 @@ test("delete aircraft removes all associated records", async ({ page }) => {
     fromEmptyState: true,
   });
 
+  await openAddFlightPanel(page);
   await page.locator("#flight-date").fill("2026-03-10");
   await page.locator("#departure").fill("KSDL");
   await page.locator("#arrival").fill("KFFZ");
@@ -195,6 +206,7 @@ test("state persists after page reload on same origin", async ({ page }) => {
     fromEmptyState: true,
   });
 
+  await openAddFlightPanel(page);
   await page.locator("#flight-date").fill("2026-03-07");
   await page.locator("#departure").fill("KSDL");
   await page.locator("#arrival").fill("KFFZ");
@@ -229,6 +241,7 @@ test("clear data removes all stored records and resets context", async ({ page }
     fromEmptyState: true,
   });
 
+  await openAddFlightPanel(page);
   await page.locator("#flight-date").fill("2026-03-08");
   await page.locator("#departure").fill("KSDL");
   await page.locator("#arrival").fill("KFFZ");
@@ -292,6 +305,7 @@ test("time period filter defaults to last 30 days and preserves all-time totals"
   const recentDate = formatDateOffset(-5);
   const oldDate = formatDateOffset(-120);
 
+  await openAddFlightPanel(page);
   await page.locator("#flight-date").fill(recentDate);
   await page.locator("#departure").fill("KSDL");
   await page.locator("#arrival").fill("KFFZ");
@@ -299,6 +313,7 @@ test("time period filter defaults to last 30 days and preserves all-time totals"
   await page.locator("#hobbs-end").fill("11.0");
   await page.locator("#save-btn").click();
 
+  await openAddFlightPanel(page);
   await page.locator("#flight-date").fill(oldDate);
   await page.locator("#departure").fill("KFFZ");
   await page.locator("#arrival").fill("KSDL");
@@ -452,6 +467,13 @@ test("import supports staging multiple files and processes them sequentially", a
 async function openAircraftMenu(page) {
   await page.locator("#aircraft-menu-button").click();
   await expect(page.locator("#aircraft-menu")).toBeVisible();
+}
+
+async function openAddFlightPanel(page) {
+  if (await page.locator("#add-flight-panel").isHidden()) {
+    await page.locator("#toggle-flight-form-btn").click();
+  }
+  await expect(page.locator("#add-flight-panel")).toBeVisible();
 }
 
 async function addAircraft(page, { manufacturer, model, registration, fromEmptyState = false }) {

@@ -127,7 +127,7 @@ p {
   left: 0;
   width: 260px;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 0;
   background: #fff;
   box-shadow: 0 14px 32px rgba(15, 23, 42, 0.15);
   z-index: 50;
@@ -192,7 +192,7 @@ p {
 .panel {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 0;
   padding: 1rem;
   margin: 1rem 0;
 }
@@ -208,6 +208,13 @@ p {
 
 .group-block + .group-block {
   border-top: 1px solid var(--line);
+}
+
+.flight-form-panel {
+  margin-bottom: 0.85rem;
+  padding: 0.9rem;
+  border: 1px solid var(--line);
+  background: var(--surface-alt);
 }
 
 .grid {
@@ -235,7 +242,7 @@ textarea,
 select {
   padding: 0.5rem 0.6rem;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 0;
   background: var(--surface);
 }
 
@@ -267,7 +274,7 @@ input[type="date"].date-input {
 .import-btn {
   cursor: pointer;
   border: none;
-  border-radius: 8px;
+  border-radius: 0;
   padding: 0.55rem 0.8rem;
   background: var(--accent);
   color: #fff;
@@ -361,6 +368,7 @@ input[type="date"].date-input {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 1rem;
   margin-bottom: 0.75rem;
 }
@@ -368,9 +376,12 @@ input[type="date"].date-input {
 .inline-control {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.5rem;
   font-size: 0.85rem;
   color: var(--muted);
+  margin-left: auto;
+  min-width: fit-content;
 }
 
 .summary-subhead {
@@ -414,7 +425,7 @@ input[type="date"].date-input {
   overflow: auto;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 0;
   padding: 1rem;
   box-shadow: 0 14px 36px rgba(15, 23, 42, 0.25);
 }
@@ -446,7 +457,7 @@ input[type="date"].date-input {
 
 .drop-zone {
   border: 1px dashed #96adc9;
-  border-radius: 10px;
+  border-radius: 0;
   padding: 0.5rem 0.65rem;
   background: #f7fbff;
   width: min(660px, 100%);
@@ -475,7 +486,7 @@ input[type="date"].date-input {
   justify-content: center;
   gap: 0.2rem;
   background: rgba(247, 251, 255, 0.94);
-  border-radius: 10px;
+  border-radius: 0;
   padding: 0.4rem 0.7rem;
 }
 
@@ -514,7 +525,7 @@ input[type="date"].date-input {
   width: 96px;
   min-height: 84px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 0;
   background: #fff;
   padding: 0.35rem 0.35rem 0.32rem;
   position: relative;
@@ -529,7 +540,7 @@ input[type="date"].date-input {
   width: 52px;
   height: 44px;
   border: 1px solid #d6e1ee;
-  border-radius: 7px;
+  border-radius: 0;
   background: linear-gradient(180deg, #ffffff, #f3f8fe);
   display: flex;
   flex-direction: column;
@@ -602,7 +613,7 @@ input[type="date"].date-input {
 .segmented-control {
   display: inline-flex;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 0;
   overflow: hidden;
 }
 
@@ -629,7 +640,7 @@ input[type="date"].date-input {
   max-height: 210px;
   margin-bottom: 0.65rem;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 0;
 }
 
 .import-preview-wrap table {

@@ -33,12 +33,12 @@ Target top-level grouping under each aircraft:
 ## Frontend Architecture
 
 Single-page app with module scripts:
-- [`index.html`](/Users/kevin/Documents/Playground/index.html): layout, panels, forms, modal shell.
-- [`styles.css`](/Users/kevin/Documents/Playground/styles.css): visual system and component styling.
-- [`js/main.mjs`](/Users/kevin/Documents/Playground/js/main.mjs): app state, rendering, event wiring, import/export, UI orchestration.
-- [`js/storage.mjs`](/Users/kevin/Documents/Playground/js/storage.mjs): persistence adapters and normalization boundary for local storage.
-- [`js/aircraftMenu.mjs`](/Users/kevin/Documents/Playground/js/aircraftMenu.mjs): aircraft selector menu behavior.
-- [`js/utils.mjs`](/Users/kevin/Documents/Playground/js/utils.mjs): formatting, parsing, and reusable helpers.
+- `index.html`: layout, panels, forms, modal shell.
+- `styles.css`: visual system and component styling.
+- `js/main.mjs`: app state, rendering, event wiring, import/export, UI orchestration.
+- `js/storage.mjs`: persistence adapters and normalization boundary for local storage.
+- `js/aircraftMenu.mjs`: aircraft selector menu behavior.
+- `js/utils.mjs`: formatting, parsing, and reusable helpers.
 
 UI model:
 - Aircraft is a persistent context selected from the top bar.
@@ -64,6 +64,11 @@ Supported inputs:
 - ForeFlight Logbook CSV
 - Pilot Pal JSON
 
+Source-data policy:
+- Real exported logbooks may contain personal or sensitive information.
+- Raw import source files should not be committed unless they have been sanitized first.
+- Repository fixtures used for automated tests should be synthetic or scrubbed.
+
 Current pipeline shape:
 1. Stage one or more files.
 2. Show raw preview content (CSV shown as raw comma-split rows).
@@ -77,7 +82,7 @@ Design intent:
 ## Testing Strategy
 
 Primary automated coverage is end-to-end Playwright tests in:
-- [`tests/e2e/app.spec.js`](/Users/kevin/Documents/Playground/tests/e2e/app.spec.js)
+- `tests/e2e/app.spec.js`
 
 Covered flows include:
 - Empty-state onboarding and aircraft selection.

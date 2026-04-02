@@ -75,6 +75,8 @@ const fuelAddedInput = document.getElementById("fuel-added");
 const oilAddedInput = document.getElementById("oil-added");
 const saveBtn = document.getElementById("save-btn");
 const cancelEditBtn = document.getElementById("cancel-edit-btn");
+const addFlightPanelEl = document.getElementById("add-flight-panel");
+const toggleFlightFormBtn = document.getElementById("toggle-flight-form-btn");
 const aircraftMenuButton = document.getElementById("aircraft-menu-button");
 const aircraftMenu = document.getElementById("aircraft-menu");
 const aircraftMenuItems = document.getElementById("aircraft-menu-items");
@@ -374,6 +376,12 @@ vorTableBody.addEventListener("click", (event) => {
 
 cancelEditBtn.addEventListener("click", () => {
   resetFlightFormState();
+});
+
+toggleFlightFormBtn.addEventListener("click", () => {
+  const willShow = addFlightPanelEl.classList.contains("hidden");
+  addFlightPanelEl.classList.toggle("hidden", !willShow);
+  toggleFlightFormBtn.textContent = willShow ? "Hide Flight Form" : "Add Flight...";
 });
 
 cancelVorEditBtn.addEventListener("click", () => {
@@ -1504,6 +1512,8 @@ function startFlightEdit(flightId) {
     return;
   }
 
+  addFlightPanelEl.classList.remove("hidden");
+  toggleFlightFormBtn.textContent = "Hide Flight Form";
   editingFlightId = flight.id;
   saveBtn.textContent = "Update Flight";
   cancelEditBtn.classList.remove("hidden");

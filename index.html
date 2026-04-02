@@ -177,69 +177,68 @@
         </div>
       </section>
 
-      <section id="add-flight-panel" class="group-block">
-        <h2>Add Flight</h2>
-        <form id="flight-form">
-          <div class="grid">
-            <label>
-              Flight Date
-              <input type="date" id="flight-date" class="date-input" required>
-            </label>
-            <label>
-              Departure
-              <input type="text" id="departure" list="airport-list" placeholder="KSDL">
-            </label>
-            <label>
-              Arrival
-              <input type="text" id="arrival" list="airport-list" placeholder="KFFZ">
-            </label>
-            <label>
-              Hobbs Start
-              <input type="number" id="hobbs-start" class="time-input" step="0.1" min="0">
-            </label>
-            <label>
-              Hobbs End
-              <input type="number" id="hobbs-end" class="time-input" step="0.1" min="0">
-            </label>
-            <label>
-              Tach Start
-              <input type="number" id="tach-start" class="time-input" step="0.1" min="0">
-            </label>
-            <label>
-              Tach End
-              <input type="number" id="tach-end" class="time-input" step="0.1" min="0">
-            </label>
-            <label>
-              Fuel Added (gal)
-              <input type="number" id="fuel-added" step="0.1" min="0">
-            </label>
-            <label>
-              Oil Added (qt)
-              <input type="number" id="oil-added" step="0.1" min="0">
-            </label>
-          </div>
-          <datalist id="airport-list"></datalist>
-          <label>
-            Notes
-            <textarea id="notes" rows="2" placeholder="Weather, squawks, remarks..."></textarea>
-          </label>
-          <div class="form-actions">
-            <button type="submit" id="save-btn" class="submit-btn primary-action">Save Flight</button>
-            <button type="button" id="cancel-edit-btn" class="secondary-action hidden">Cancel Edit</button>
-          </div>
-        </form>
-        <p id="form-error" class="error" aria-live="polite"></p>
-      </section>
-
       <section id="flight-entries-panel" class="group-block">
         <div class="section-head">
           <h2>Flight Entries</h2>
           <div class="actions">
+            <button type="button" id="toggle-flight-form-btn" class="primary-action">Add Flight...</button>
             <button type="button" id="export-json" class="primary-action">Export JSON</button>
             <button type="button" id="open-import-btn" class="import-btn">Import</button>
             <button type="button" id="clear-data-btn" class="secondary-action hidden">Debug: Clear All Data</button>
           </div>
         </div>
+        <section id="add-flight-panel" class="flight-form-panel hidden">
+          <form id="flight-form">
+            <div class="grid">
+              <label>
+                Flight Date
+                <input type="date" id="flight-date" class="date-input" required>
+              </label>
+              <label>
+                Departure
+                <input type="text" id="departure" list="airport-list" placeholder="KSDL">
+              </label>
+              <label>
+                Arrival
+                <input type="text" id="arrival" list="airport-list" placeholder="KFFZ">
+              </label>
+              <label>
+                Hobbs Start
+                <input type="number" id="hobbs-start" class="time-input" step="0.1" min="0">
+              </label>
+              <label>
+                Hobbs End
+                <input type="number" id="hobbs-end" class="time-input" step="0.1" min="0">
+              </label>
+              <label>
+                Tach Start
+                <input type="number" id="tach-start" class="time-input" step="0.1" min="0">
+              </label>
+              <label>
+                Tach End
+                <input type="number" id="tach-end" class="time-input" step="0.1" min="0">
+              </label>
+              <label>
+                Fuel Added (gal)
+                <input type="number" id="fuel-added" step="0.1" min="0">
+              </label>
+              <label>
+                Oil Added (qt)
+                <input type="number" id="oil-added" step="0.1" min="0">
+              </label>
+            </div>
+            <datalist id="airport-list"></datalist>
+            <label>
+              Notes
+              <textarea id="notes" rows="2" placeholder="Weather, squawks, remarks..."></textarea>
+            </label>
+            <div class="form-actions">
+              <button type="submit" id="save-btn" class="submit-btn primary-action">Save Flight</button>
+              <button type="button" id="cancel-edit-btn" class="secondary-action hidden">Cancel Edit</button>
+            </div>
+          </form>
+          <p id="form-error" class="error" aria-live="polite"></p>
+        </section>
         <p id="import-feedback" class="import-feedback" aria-live="polite"></p>
         <p class="table-context">Showing flights for: <span id="flight-table-period-label">Last 30 days</span></p>
         <div class="table-wrap">
